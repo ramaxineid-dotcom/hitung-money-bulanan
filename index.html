@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hitung Money Bulanan - RansVelt Project</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2f7de8; --blue2:#6cb2ff; --blue3:#a8d4ff;
+  --text:#16365a; --muted:#7d96b3;
+  --glass:rgba(255,255,255,.62); --border:rgba(255,255,255,.85);
+  --input:rgba(255,255,255,.75);
+  --green:#129a6d; --green-bg:rgba(18,154,109,.12);
+  --red:#e05a68; --red-bg:rgba(224,90,104,.11);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;padding:22px 14px 30px;overflow-x:hidden;background:linear-gradient(135deg,#eaf4ff 0%,#f4faff 45%,#dceeff 100%);position:relative}
+body:before,body:after{content:'';position:fixed;border-radius:50%;filter:blur(60px);z-index:-1;pointer-events:none}
+body:before{width:480px;height:480px;background:radial-gradient(circle,#8cc8ff 0%,transparent 70%);top:-120px;left:-80px;animation:float1 9s ease-in-out infinite}
+body:after{width:520px;height:520px;background:radial-gradient(circle,#b8dcff 0%,transparent 70%);bottom:-150px;right:-100px;animation:float2 11s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,30px) scale(1.15)}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,-30px) scale(1.1)}}
+button,input,select{font:inherit}
+.container{max-width:1080px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;animation:fadeDown .6s cubic-bezier(.2,.9,.3,1) both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.92) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes spinIn{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 12px 30px rgba(47,125,232,.35), inset 0 1px 0 rgba(255,255,255,.6)}50%{box-shadow:0 12px 38px rgba(47,125,232,.55), inset 0 1px 0 rgba(255,255,255,.6)}}
+@keyframes donutMuterPelan{0%{transform:rotate(-180deg) scale(.7);opacity:0}60%{opacity:1}100%{transform:rotate(0deg) scale(1);opacity:1}}
+@keyframes donutPutarTerus{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes growBar{from{width:0 !important}}
+@keyframes removeTx{to{opacity:0;transform:translateX(30px) scale(.95)}}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:50px;height:50px;display:grid;place-items:center;border-radius:18px;color:#fff;background:linear-gradient(145deg, rgba(255,255,255,.45), rgba(255,255,255,0) 40%), linear-gradient(145deg,#7cc0ff,#2f7de8);box-shadow:0 12px 30px rgba(47,125,232,.35), inset 0 1px 0 rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.6);animation:pulseGlow 3s ease-in-out infinite;transition:transform .3s}
+.logo:hover{transform:rotate(-6deg) scale(1.08)}
+.logo svg{width:26px;height:26px}
+h1{font:800 22px Outfit;letter-spacing:-.3px}
+.subtitle{color:var(--muted);font-size:12px;margin-top:2px}
+.month{padding:10px 15px;border:1px solid var(--border);background:var(--glass);border-radius:30px;font-size:12px;font-weight:700;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(47,125,232,.12), inset 0 1px 0 rgba(255,255,255,.8);display:flex;align-items:center;gap:7px;transition:.3s}
+.month:hover{transform:translateY(-2px)}
+.month svg{width:14px;height:14px;stroke:var(--blue)}
+.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border-radius:24px;box-shadow:0 18px 45px rgba(55,110,175,.12), inset 0 1px 0 rgba(255,255,255,.9);position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s}
+.glass:before{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-15deg);transition:left .7s;pointer-events:none;z-index:1}
+.glass:hover:before{left:130%}
+.balance-card{padding:26px;margin-bottom:14px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;animation:fadeUp .6s .05s cubic-bezier(.2,.9,.3,1) both}
+.balance-card:hover{transform:translateY(-3px);box-shadow:0 26px 55px rgba(55,110,175,.16), inset 0 1px 0 rgba(255,255,255,.9)}
+.label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.7px}
+.balance{font:800 clamp(28px,5vw,42px) Outfit;margin:8px 0 16px;overflow-wrap:anywhere}
+.progress{height:9px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);border-radius:20px;overflow:hidden;position:relative}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#2f7de8,#7cc0ff,#a8d4ff);border-radius:20px;transition:width 1.2s cubic-bezier(.2,.9,.3,1);position:relative;overflow:hidden}
+.progress-bar:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);width:40%;animation:shimmer 2.2s infinite}
+.progress-info{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:11px}
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut{width:98px;height:98px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:conic-gradient(var(--blue) 0 0%, #dbeafe 0 100%);position:relative;box-shadow:0 10px 24px rgba(47,125,232,.18);animation:donutMuterPelan 2.5s cubic-bezier(.2,.9,.3,1) both, donutPutarTerus 18s linear 2.5s infinite}
+.donut:before{content:'';position:absolute;inset:15px;background:rgba(255,255,255,.92);border-radius:50%}
+.donut span{position:relative;font:800 14px Outfit}
+.legend{font-size:12px;display:flex;flex-direction:column;gap:9px}
+.legend div{animation:fadeUp .5s both}
+.legend div:nth-child(2){animation-delay:.1s}.legend div:nth-child(3){animation-delay:.2s}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:7px;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:18px;position:relative;overflow:hidden;animation:fadeUp .6s both}
+.stat:nth-child(1){animation-delay:.08s}.stat:nth-child(2){animation-delay:.16s}.stat:nth-child(3){animation-delay:.24s}.stat:nth-child(4){animation-delay:.32s}
+.stat:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 22px 40px rgba(55,110,175,.16)}
+.stat svg{position:absolute;top:14px;right:14px;width:20px;height:20px;opacity:.35;transition:.35s}
+.stat:hover svg{opacity:.8;transform:scale(1.2) rotate(-8deg)}
+.stat-title{color:var(--muted);font-size:11px}
+.stat-value{font:700 clamp(16px,3vw,21px) Outfit;margin-top:10px;overflow-wrap:anywhere}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:6px}
+.green{color:var(--green)} .red{color:var(--red)} .blue{color:var(--blue)}
+.content{display:grid;grid-template-columns:.85fr 1.5fr;gap:16px;align-items:start}
+.panel{padding:22px;animation:fadeUp .6s .2s both}
+.panel:hover{transform:translateY(-2px)}
+.panel h2{font:800 18px Outfit}
+.description{color:var(--muted);font-size:11px;margin:5px 0 16px}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);padding:5px;border-radius:13px;margin-bottom:16px}
+.switch button{border:0;padding:11px;border-radius:10px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.3s;position:relative;overflow:hidden}
+.switch button svg{width:15px;height:15px}
+.switch button.active{background:#fff;color:var(--blue);box-shadow:0 4px 14px rgba(47,125,232,.15);animation:popIn .3s}
+.switch button:active{transform:scale(.96)}
+.field{margin-bottom:13px;animation:fadeUp .4s both}
+.field label{display:block;font-size:11px;font-weight:700;color:#5f7fa3;margin-bottom:7px}
+.field input,.field select{width:100%;padding:12px;border:1px solid rgba(255,255,255,.95);border-radius:12px;background:var(--input);color:var(--text);outline:none;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 8px rgba(47,125,232,.06);transition:.25s}
+.field input:focus,.field select:focus{border-color:#6cb2ff;box-shadow:0 0 0 3px rgba(47,125,232,.15), 0 6px 18px rgba(47,125,232,.12);transform:translateY(-1px)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.8);padding:6px 11px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;color:#587797;transition:.25s}
+.chip:hover{background:#fff;transform:translateY(-2px) scale(1.05);box-shadow:0 6px 14px rgba(47,125,232,.15)}
+.chip:active{transform:scale(.94)}
+.submit{width:100%;border:1px solid rgba(255,255,255,.6);border-radius:13px;padding:13px;background:linear-gradient(110deg,#2f7de8,#6cb2ff);background-size:180% 100%;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(47,125,232,.32), inset 0 1px 0 rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;gap:8px;transition:.3s;position:relative;overflow:hidden}
+.submit:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 14px 28px rgba(47,125,232,.4)}
+.submit:active{transform:scale(.97)}
+.submit:after{content:'';position:absolute;top:0;left:-80%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-15deg);transition:left .6s}
+.submit:hover:after{left:130%}
+.submit svg{width:17px;height:17px}
+.budget-box{margin-top:16px;padding:14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:15px;transition:.3s}
+.budget-box:hover{transform:translateY(-1px)}
+.budget-box .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:8px}
+.budget-title{display:flex;align-items:center;gap:7px}
+.budget-title svg{width:16px;height:16px;stroke:var(--blue)}
+.history-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.small-btn{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.75);color:#587797;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.25s}
+.small-btn svg{width:13px;height:13px}
+.small-btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 6px 14px rgba(47,125,232,.14)}
+.small-btn:active{transform:scale(.94)}
+.danger{color:var(--red)}
+.toolbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:#8da3bf}
+.search-wrap input{padding-left:30px !important}
+.toolbar input,.toolbar select{padding:10px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.75);border-radius:11px;color:#587797;outline:none;font-size:12px;width:100%;transition:.25s}
+.toolbar input:focus,.toolbar select:focus{border-color:#6cb2ff;box-shadow:0 0 0 3px rgba(47,125,232,.12)}
+.history-list{display:flex;flex-direction:column;gap:9px;max-height:480px;overflow-y:auto;padding:2px}
+.transaction{display:flex;align-items:center;gap:11px;padding:12px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);border-radius:15px;box-shadow:0 4px 14px rgba(47,125,232,.06);animation:popIn .35s cubic-bezier(.2,.9,.3,1.3) both;transition:.25s}
+.transaction:hover{transform:translateX(4px) scale(1.01);box-shadow:0 8px 20px rgba(47,125,232,.12);background:rgba(255,255,255,.85)}
+.transaction.removing{animation:removeTx .3s forwards}
+.tx-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;border:1px solid rgba(255,255,255,.8);transition:.3s}
+.transaction:hover .tx-icon{transform:scale(1.12) rotate(-6deg)}
+.tx-icon svg{width:19px;height:19px}
+.tx-icon.in{background:var(--green-bg);color:var(--green)} .tx-icon.out{background:var(--red-bg);color:var(--red)}
+.tx-info{flex:1;min-width:0}
+.tx-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-info span{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.tx-right{text-align:right;flex-shrink:0}
+.tx-amount{font-size:12px;font-weight:800;white-space:nowrap}
+.tx-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:5px}
+.delete,.edit{border:0;background:none;color:#9aabc0;font-size:10px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:.2s}
+.delete svg,.edit svg{width:11px;height:11px}
+.delete:hover{color:var(--red);transform:scale(1.08)} .edit:hover{color:var(--blue);transform:scale(1.08)}
+.empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:12px;animation:fadeUp .4s both}
+.empty svg{width:36px;height:36px;stroke:#b8cadd;margin-bottom:10px;animation:float1 3s ease-in-out infinite}
+.cat-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.cat-item{font-size:12px;animation:fadeUp .4s both}
+.cat-item .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.cat-item .row span{display:flex;align-items:center;gap:6px}
+.cat-item .row svg{width:14px;height:14px}
+.cat-bar{height:6px;background:rgba(255,255,255,.8);border-radius:10px;overflow:hidden}
+.cat-bar div{height:100%;background:linear-gradient(90deg,#2f7de8,#6cb2ff);transition:width .8s cubic-bezier(.2,.9,.3,1);animation:growBar .8s both}
+footer{text-align:center;color:#7d96b3;font-size:11px;margin-top:26px;line-height:1.6;animation:fadeUp .6s .4s both}
+footer b{color:#2f7de8}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:rgba(22,54,90,.92);color:#fff;padding:12px 18px;border-radius:30px;font-size:12px;transition:.35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;z-index:10;display:flex;align-items:center;gap:7px;backdrop-filter:blur(12px);box-shadow:0 10px 25px rgba(0,0,0,.18)}
+.toast svg{width:15px;height:15px}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1.02)}
+.toast.show svg{animation:spinIn .4s}
+.hidden{display:none}
+@media(max-width:760px){.balance-card{grid-template-columns:1fr}.content{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr}h1{font-size:19px}.month{font-size:10px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><h1>Hitung Money</h1><p class="subtitle">Kelola keuangan lebih mudah &amp; rapi.</p></div></div>
+  <div class="month"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="monthLabel"></span></div>
+</header>
+
+<section class="glass balance-card">
+  <div>
+    <div class="label">TOTAL SALDO KAMU</div>
+    <div class="balance" id="balance">Rp0</div>
+    <div class="progress"><div class="progress-bar" id="progress"></div></div>
+    <div class="progress-info"><span id="progressText">Belum ada pemasukan</span><span id="percentage">0%</span></div>
+    <div class="budget-box">
+      <div class="row"><span class="budget-title"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Target Pengeluaran Bulan Ini</span><button class="edit" id="editBudget">Ubah</button></div>
+      <div class="row"><span id="budgetText" style="color:var(--muted);font-weight:500">Belum diatur</span><span id="budgetPct"></span></div>
+      <div class="progress"><div class="progress-bar" id="budgetBar" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div>
+    </div>
+  </div>
+  <div class="donut-wrap">
+    <div class="donut" id="donut"><span id="donutLabel">0%</span></div>
+    <div class="legend"><div><i style="background:#2f7de8"></i>Pemasukan <b id="legendIn">Rp0</b></div><div><i style="background:#e05a68"></i>Pengeluaran <b id="legendOut">Rp0</b></div><div><i style="background:#dbeafe"></i>Disimpan <b id="legendSave">Rp0</b></div></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="glass stat"><svg viewBox="0 0 24 24" fill="none" stroke="#129a6d" stroke-width="2" stroke-linecap="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg><div class="stat-title">Total Pemasukan</div><div class="stat-value green" id="income">Rp0</div><div class="stat-sub" id="incomeCount">0 transaksi</div></div>
+  <div class="glass stat"><svg viewBox="0 0 24 24" fill="none" stroke="#e05a68" stroke-width="2" stroke-linecap="round"><path d="M23 18l-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/></svg><div class="stat-title">Total Pengeluaran</div><div class="stat-value red" id="expense">Rp0</div><div class="stat-sub" id="expenseCount">0 transaksi</div></div>
+  <div class="glass stat"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7de8" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg><div class="stat-title">Sisa Uang</div><div class="stat-value blue" id="remaining">Rp0</div><div class="stat-sub" id="saveRate">Rasio simpan: 0%</div></div>
+  <div class="glass stat"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7de8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div class="stat-title">Pengeluaran Hari Ini</div><div class="stat-value" id="todayExpense">Rp0</div><div class="stat-sub" id="todayCount">0 transaksi hari ini</div></div>
+</section>
+
+<section class="content">
+<div class="glass panel">
+  <h2 id="formTitle">Tambah Transaksi</h2><p class="description">Catat pemasukan atau pengeluaran harianmu.</p>
+  <div class="switch"><button class="active" data-type="income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Pemasukan</button><button data-type="expense"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Pengeluaran</button></div>
+  <form id="form">
+    <div class="field"><label>Keterangan</label><input id="description" placeholder="Contoh: Gaji bulanan" required maxlength="60"></div>
+    <div class="field"><label>Nominal (Rupiah)</label><input id="amount" type="number" min="1" step="1" placeholder="Contoh: 500000" required>
+      <div class="chips"><button type="button" class="chip" data-amt="50000">50rb</button><button type="button" class="chip" data-amt="100000">100rb</button><button type="button" class="chip" data-amt="500000">500rb</button><button type="button" class="chip" data-amt="1000000">1jt</button></div>
+    </div>
+    <div class="field"><label>Kategori</label><select id="category"><option>Umum</option><option>Gaji</option><option>Bonus</option><option>Bisnis</option><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option>Tagihan</option><option>Hiburan</option><option>Kesehatan</option><option>Pendidikan</option><option>Lainnya</option></select></div>
+    <div class="field"><label>Tanggal</label><input id="date" type="date" required></div>
+    <button class="submit" id="submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Simpan Pemasukan</button>
+    <button type="button" class="small-btn hidden" id="cancelEdit" style="width:100%;margin-top:8px;padding:11px;justify-content:center">Batal Edit</button>
+  </form>
+  <div class="cat-list" id="catList"></div>
+</div>
+
+<div class="glass panel">
+  <div class="history-top"><div><h2>Riwayat Transaksi</h2><p class="description" id="count">0 transaksi</p></div>
+  <div class="actions"><button class="small-btn" id="exportCsv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>CSV</button><button class="small-btn" id="exportJson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Backup</button><button class="small-btn" id="importBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 8l5-5 5 5M12 3v12"/></svg>Import</button><input type="file" id="importFile" accept=".json" class="hidden"><button class="small-btn danger" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Reset</button></div></div>
+  <div class="toolbar"><div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg><input id="search" placeholder="Cari keterangan..."></div><select id="typeFilter"><option value="all">Semua Tipe</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select><select id="monthFilter"><option value="all">Semua bulan</option></select></div>
+  <div class="history-list" id="history"></div>
+</div>
+</section>
+
+<footer>
+  Data tersimpan otomatis di perangkat kamu.<br>
+  <b>© RansVelt Project - AI</b>
+</footer>
+</div>
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span id="toastText"></span></div>
+<script>
+const KEY='hitung_money_bulanan_v2', BKEY='hitung_budget_v1';
+let transactions=[], currentType='income', editingId=null, budget=0, lastBalance=0;
+const $=id=>document.getElementById(id);
+const money=v=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(v);
+const today=new Date().toLocaleDateString('en-CA');
+$('date').value=today;
+$('monthLabel').textContent=new Date().toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+const icons={
+  Gaji:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>',
+  Bonus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12v9H4v-9"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+  Bisnis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  Makanan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 22H7"/></svg>',
+  Transportasi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17h-2v-6l2-5h14l2 5v6h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M9 6v4M15 6v4"/></svg>',
+  Belanja:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  Tagihan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>',
+  Hiburan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
+  Kesehatan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M12 8v8M8 12h8"/></svg>',
+  Pendidikan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  Umum:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+  Lainnya:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M12 11v5"/></svg>'
+};
+function load(){try{transactions=JSON.parse(localStorage.getItem(KEY))||[]}catch{transactions=[]} budget=Number(localStorage.getItem(BKEY))||0}
+function save(){localStorage.setItem(KEY,JSON.stringify(transactions))}
+function notify(m){$('toastText').textContent=m;$('toast').classList.add('show');clearTimeout(window.t);window.t=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calc(){let i=transactions.filter(x=>x.type==='income').reduce((a,b)=>a+b.amount,0), e=transactions.filter(x=>x.type==='expense').reduce((a,b)=>a+b.amount,0); return {income:i,expense:e,balance:i-e}}
+function countUp(el,from,to){
+  let start=performance.now(), dur=2200;
+  function step(now){
+    let p=Math.min(1,(now-start)/dur);
+    let eased=1-Math.pow(1-p,4);
+    let val=Math.round(from+(to-from)*eased);
+    el.textContent=money(val);
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function render(){
+  const t=calc();
+  countUp($('balance'),lastBalance,t.balance); lastBalance=t.balance;
+  $('income').textContent=money(t.income); $('expense').textContent=money(t.expense); $('remaining').textContent=money(t.balance);
+  $('incomeCount').textContent=transactions.filter(x=>x.type==='income').length+' transaksi'; $('expenseCount').textContent=transactions.filter(x=>x.type==='expense').length+' transaksi';
+  let pct=t.income>0?Math.max(0,Math.min(100,t.balance/t.income*100)):0; $('progress').style.width=pct+'%'; $('percentage').textContent=Math.round(pct)+'%';
+  $('progressText').textContent=t.income===0?'Belum ada pemasukan':t.balance>=0?'Sisa dari pemasukan':'Pengeluaran melebihi pemasukan';
+  $('saveRate').textContent='Rasio simpan: '+(t.income>0?Math.round(t.balance/t.income*100):0)+'%';
+  let te=transactions.filter(x=>x.type==='expense'&&x.date===today); $('todayExpense').textContent=money(te.reduce((a,b)=>a+b.amount,0)); $('todayCount').textContent=te.length+' transaksi hari ini';
+  let total=t.income+t.expense, pIn=total?Math.round(t.income/total*100):0; $('donut').style.background=`conic-gradient(#2f7de8 0 ${pIn}%, #e05a68 ${pIn}% 100%)`; $('donutLabel').textContent=pIn+'% masuk';
+  $('legendIn').textContent=money(t.income); $('legendOut').textContent=money(t.expense); $('legendSave').textContent=money(t.balance);
+  if(budget>0){let used=t.expense, bp=Math.min(100,used/budget*100); $('budgetText').textContent=`Terpakai ${money(used)} dari ${money(budget)}`; $('budgetPct').textContent=Math.round(bp)+'%'; $('budgetBar').style.width=bp+'%'; $('budgetBar').style.background=bp>90?'linear-gradient(90deg,#e05a68,#fda4af)':bp>70?'linear-gradient(90deg,#f59e0b,#fbbf24)':'linear-gradient(90deg,#2f7de8,#6cb2ff)'} else {$('budgetText').textContent='Belum diatur - klik Ubah'; $('budgetPct').textContent=''; $('budgetBar').style.width='0%'}
+  let cur=new Date().toISOString().slice(0,7); let byCat={}; transactions.filter(x=>x.type==='expense'&&x.date.startsWith(cur)).forEach(x=>byCat[x.category]=(byCat[x.category]||0)+x.amount);
+  let max=Math.max(...Object.values(byCat),1); let sorted=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $('catList').innerHTML=sorted.length?'<div class="label" style="margin-bottom:8px">TOP PENGELUARAN BULAN INI</div>'+sorted.map(([k,v])=>`<div class="cat-item"><div class="row"><span>${icons[k]||icons.Lainnya} ${k}</span><b>${money(v)}</b></div><div class="cat-bar"><div style="width:${v/max*100}%"></div></div></div>`).join(''):'';
+  renderHistory();
+}
+function renderHistory(){
+  let months=[...new Set(transactions.map(x=>x.date.slice(0,7)))].sort().reverse(); let f=$('monthFilter'), old=f.value;
+  f.innerHTML='<option value="all">Semua bulan</option>'+months.map(m=>{let [y,mo]=m.split('-'); return `<option value="${m}">${new Date(y,mo-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</option>`}).join(''); f.value=months.includes(old)||old==='all'?old:'all';
+  let q=$('search').value.toLowerCase(), tf=$('typeFilter').value, mf=f.value;
+  let list=transactions.filter(x=>(mf==='all'||x.date.startsWith(mf))&&(tf==='all'||x.type===tf)&&(x.description.toLowerCase().includes(q)||x.category.toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  $('count').textContent=list.length+' transaksi tersimpan';
+  if(!list.length){$('history').innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 15v3M12 11h.01"/></svg><br>Belum ada transaksi.<br>Mulai catat pemasukan atau pengeluaran.</div>';return}
+  $('history').innerHTML=list.map((it,idx)=>{let is=it.type==='income', d=new Date(it.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}); return `<div class="transaction" style="animation-delay:${idx*0.04}s"><div class="tx-icon ${is?'in':'out'}">${icons[it.category]||icons.Lainnya}</div><div class="tx-info"><strong>${esc(it.description)}</strong><span>${esc(it.category)} - ${d}</span></div><div class="tx-right"><div class="tx-amount ${is?'green':'red'}">${is?'+':'-'}${money(it.amount)}</div><div class="tx-btns"><button class="edit" data-edit="${it.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>Edit</button><button class="delete" data-id="${it.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Hapus</button></div></div></div>`}).join('');
+}
+document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>{currentType=b.dataset.type; document.querySelectorAll('.switch button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); $('submit').innerHTML=currentType==='income'?'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Simpan Pemasukan':'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Simpan Pengeluaran'}));
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{let inp=$('amount'); inp.value=c.dataset.amt; inp.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:200})}));
+$('form').addEventListener('submit',e=>{e.preventDefault(); let desc=$('description').value.trim(), amt=Number($('amount').value), date=$('date').value; if(!desc||!Number.isSafeInteger(amt)||amt<=0||!date){notify('Periksa kembali data transaksi.');return}
+  if(editingId){let idx=transactions.findIndex(x=>x.id===editingId); if(idx>-1) transactions[idx]={...transactions[idx],type:currentType,description:desc,amount:amt,category:$('category').value,date}; editingId=null; $('formTitle').textContent='Tambah Transaksi'; $('cancelEdit').classList.add('hidden'); notify('Transaksi berhasil diupdate.')} else {transactions.push({id:Date.now()+Math.random(),type:currentType,description:desc,amount:amt,category:$('category').value,date}); notify('Transaksi berhasil disimpan.')}
+  save(); render(); $('form').reset(); $('date').value=today;});
+$('cancelEdit').addEventListener('click',()=>{editingId=null; $('form').reset(); $('date').value=today; $('formTitle').textContent='Tambah Transaksi'; $('cancelEdit').classList.add('hidden')});
+$('history').addEventListener('click',e=>{
+  let del=e.target.closest('[data-id]'); if(del){let card=del.closest('.transaction'); card.classList.add('removing'); setTimeout(()=>{let id=Number(del.dataset.id); transactions=transactions.filter(x=>x.id!==id); save(); render(); notify('Transaksi berhasil dihapus.')},280); return}
+  let ed=e.target.closest('[data-edit]'); if(ed){let id=Number(ed.dataset.edit); let it=transactions.find(x=>x.id===id); if(!it)return; editingId=id; currentType=it.type; document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('active',x.dataset.type===it.type)); $('description').value=it.description; $('amount').value=it.amount; $('category').value=it.category; $('date').value=it.date; $('formTitle').textContent='Edit Transaksi'; $('cancelEdit').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'})}
+});
+$('search').addEventListener('input',renderHistory); $('typeFilter').addEventListener('change',renderHistory); $('monthFilter').addEventListener('change',renderHistory);
+$('editBudget').addEventListener('click',()=>{let v=prompt('Masukkan target pengeluaran bulanan (Rp):',budget||'1000000'); if(v===null)return; let n=Number(v.replace(/[^0-9]/g,'')); if(n>0){budget=n; localStorage.setItem(BKEY,n); render(); notify('Target budget disimpan.')}});
+$('reset').addEventListener('click',()=>{if(!transactions.length){notify('Riwayat masih kosong.');return} if(!confirm('Yakin hapus seluruh riwayat?'))return; transactions=[]; save(); render(); notify('Semua riwayat berhasil direset.')});
+$('exportCsv').addEventListener('click',()=>{if(!transactions.length){notify('Belum ada data.');return} let csv='Tanggal,Keterangan,Kategori,Tipe,Nominal\n'+transactions.map(x=>`${x.date},"${x.description}",${x.category},${x.type},${x.amount}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='hitung-money.csv'; a.click()});
+$('exportJson').addEventListener('click',()=>{let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify({transactions,budget},null,2)],{type:'application/json'})); a.download='hitung-money-backup.json'; a.click(); notify('Backup berhasil didownload.')});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',e=>{let f=e.target.files[0]; if(!f)return; let r=new FileReader(); r.onload=()=>{try{let d=JSON.parse(r.result); if(Array.isArray(d)) transactions=d; else if(d.transactions){transactions=d.transactions; if(d.budget) budget=d.budget} save(); localStorage.setItem(BKEY,budget); render(); notify('Import berhasil.')}catch{notify('File tidak valid.')}}; r.readAsText(f)});
+load(); render();
+</script>
+</body>
+</html>
